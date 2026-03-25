@@ -2,19 +2,17 @@ public class HelloApp {
     public static void main(String[] args) {
         String message;
 
-        if (args.length > 0) {
-            StringBuilder names = new StringBuilder();
+        if (args.length == 0) {
+            message = "Hello, World!";
+        } else {
+            StringBuilder nameBuilder = new StringBuilder();
 
-            for (int i = 0; i < args.length; i++) {
-                names.append(args[i]);
-                if (i < args.length - 1) {
-                    names.append(", ");
-                }
+            for (String name : args) {
+                nameBuilder.append(name).append(", ");
             }
 
-            message = "Hello, " + names.toString() + "!";
-        } else {
-            message = "Hello, World!";
+            String names = nameBuilder.substring(0, nameBuilder.length() - 2);
+            message = "Hello, " + names + "!";
         }
 
         System.out.println(message);
