@@ -5,14 +5,7 @@ public class HelloApp {
         if (args.length == 0) {
             message = "Hello, World!";
         } else {
-            StringBuilder nameBuilder = new StringBuilder();
-
-            for (String name : args) {
-                nameBuilder.append(name).append(", ");
-            }
-
-            String names = nameBuilder.substring(0, nameBuilder.length() - 2);
-            message = "Hello, " + names + "!";
+            message = "Hello, " + String.join(", ", args) + "!";
         }
 
         System.out.println(message);
